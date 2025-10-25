@@ -116,12 +116,12 @@ This **also** allow to create event manually (ie without using the wizard and th
 > - Run `/variables date` (or `count`, `weather`) with no options to **display current settings**.
 > - Pass one or more options to update the template. On success, the bot replies with a confirmation.
 
-> [!tip]
+> [!TIP]
 > - `/variables date format: yyyy-LL-dd HH:mm timezone: Europe/Paris step: 1d`
 > - `/variables count start: 1 step: 1 decimal: 0 cron: 0 0 * * *`
 > - `/variables weather location: London compute_at_start: true`
 
-> [!INFO]
+> [!NOTE]
 > (See also)[Templates.md] for details on placeholders and compute timing.
 
 ---
