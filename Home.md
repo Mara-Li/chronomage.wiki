@@ -1,5 +1,3 @@
-# Narrakit — Overview
-
 Narrakit is a Discord bot that automates recurring Scheduled Events and lets you inject dynamic placeholders (date, count, weather) into event names and descriptions.
 
 - Built with Discord.js v14, TypeScript, Enmap (SQLite), Cron, i18next
