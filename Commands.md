@@ -122,7 +122,7 @@ This **also** allow to create event manually (ie without using the wizard and th
 > - `/variables weather location: London compute_at_start: true`
 
 > [!NOTE]
-> [See also template](https://github.com/Mara-Li/narrakit/wiki/Templates) for details on placeholders and compute timing.
+> [See also template](https://github.com/Mara-Li/chronomate/wiki/Templates) for details on placeholders and compute timing.
 
 ---
 
