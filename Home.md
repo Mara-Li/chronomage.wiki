@@ -1,5 +1,3 @@
-# Narrakit Docs
-
 Welcome! These short pages explain how to use the bot.
 
 - Overview: Overview.md
