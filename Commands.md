@@ -59,10 +59,11 @@ After the wizard, the bot saves the cycle and starts maintaining the future buff
 Configure global bot settings for the guild.
 
 ## Subcommands
-- `language` (required): set bot language
+- `language`: set bot language
 	- Choices: English, Français
-- `timezone` (required): set a default IANA time zone (e.g., Europe/Paris)
-- `future_min_blocks` (required): how many future events the bot should always keep created.
+- `timezone`: set a default IANA time zone (e.g., Europe/Paris)
+- `future_min_blocks`: how many future events the bot should always keep created.
+- `autorename_channel`: Allow to automatically rename the channel if you use template
 
 > [!NOTE]
 > - These settings affect how templates render and how many future events are buffered.
@@ -72,13 +73,17 @@ Configure global bot settings for the guild.
 > - `/settings language: English`
 > - `/settings timezone: Europe/Paris`
 > - `/settings future_min_blocks: 3`
+> - `/settings autorename_channel: true`
 
+> [!IMPORTANT]
+> In channel, if you want to use the auto-rename settings, you need to use `««weather-emoji»»`, `««weather-long»»`, `««weather-short»»`, `««date»»` and `««count»»`.
 ---
 
 # /variables
 Manage placeholder templates used in event names and descriptions.
 
-## Subcommands: date
+## Config
+### Date
 - `format` (*optional*): e.g., f, FF, yyyy-LL-dd HH:mm. See [Luxon format](https://moment.github.io/luxon/#/formatting?id=table-of-tokens)
 - `timezone` (*optional*): IANA zone, e.g., Europe/Paris
 - `cron` (*optional*): when to advance current value
@@ -88,7 +93,7 @@ Manage placeholder templates used in event names and descriptions.
 
 Then you can use the `{{date}}` placeholder in your event labels/descriptions.
 
-## Subcommands: count
+### Count
 - `start` (*optional*): initial number
 - `step` (*optional*): delta per cron tick (positive or negative)
 - `decimal` (*optional*): digits after the decimal point
@@ -97,16 +102,17 @@ Then you can use the `{{date}}` placeholder in your event labels/descriptions.
 
 Then you can use the `{{count}}` placeholder in your event labels/descriptions.
 
-## Subcommands: weather
+### Weather
 - `location` (*optional*): City where to fetch the weather
 - `compute_at_start` (*optional*)
+- `cron` (*optional*) : cron driving increments
 
 The weather placeholder supports:
 - `{{weather:emoji}}`: weather emoji only (`☀️`, `🌧️`, etc.)
 - `{{weather:short}}`: short description (`Sunny, 25°C`)
 - `{{weather:long}}`: long description (`Sunny with a high of 25°C....`)
 
-## Compute at start
+### Compute at start
 If set on `true`, the template will be updated only when the event start.
 Until then, the template will remains (as `{{weather:long}}` for example) in the label or the description.
 
@@ -123,6 +129,45 @@ This **also** allow to create event manually (ie without using the wizard and th
 
 > [!NOTE]
 > [See also template](https://github.com/Mara-Li/chronomate/wiki/Templates) for details on placeholders and compute timing.
+
+### Switch
+- `variables` : Choices with `date`, `count`, `weather` and `all`
+
+Allow to pause or start a variables template.
+
+## Channels
+### Rename
+
+> [!IMPORTANT]
+> Only 5 channels can be renamed at time.
+
+Rename automatically a channel based on a template.
+
+- `channel` (*required*): Tag to the channel to rename
+- `text` : Template to use
+
+If text is empty, it will delete the settings for the requested channel.
+
+### Send
+
+> [!IMPORTANT]
+> Only 5 channels can receive the message/template.
+
+Send automatically a message when the variable update in the channel.
+
+- `channel` (*required*) : Tag to the channel to send the message
+- `text` (*optional*) : Template to use
+
+If text is empty, it will delete the settings for the requested channel.
+
+
+### Display
+
+Allow to display the settings for the auto-rename / send message.
+
+- `type` (*optional*) : Choose between rename/send settings.
+
+If not set, send the two settings.
 
 ---
 
