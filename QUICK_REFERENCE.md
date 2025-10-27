@@ -21,6 +21,8 @@ Essential Chronomate commands and syntax at a glance.
 /schedule cancel id:your-schedule-id
 ```
 
+Note: schedule IDs are generated automatically when you create a schedule (the wizard replies with the `scheduleId`). Use that id for `/schedule pause` or `/schedule cancel`.
+
 ### Configure Server
 ```
 /settings language:English timezone:America/New_York future_min_blocks:5
@@ -35,6 +37,8 @@ Essential Chronomate commands and syntax at a glance.
 /variables date format:yyyy-LL-dd timezone:America/New_York step:1d
 ```
 Use in events: `{{date}}`
+
+Tip: You can also configure channel templates so crons rename channels or send messages automatically when variables change. Use `/template channels rename` and `/template channels send`. Channel-name templates should use ««double guillemets»» delimiters for date/count/weather placeholders (example name: `««date»» - Next`).
 
 ### Counter Template
 ```
